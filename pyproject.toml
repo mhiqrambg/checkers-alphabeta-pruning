@@ -1,0 +1,11 @@
+[project]
+name = "python-checkers"
+version = "0.1.0"
+description = "Checkers game with Alpha-Beta Pruning AI"
+requires-python = ">=3.10"
+dependencies = [
+    "pygame>=2.6.1",
+]
+
+[dependency-groups]
+dev = []

@@ -4,10 +4,7 @@ class Piece:
     def __init__(self, name):
         # Example: <position><color><isKing?> 16WN
         self.name = name
-        self.has_eaten = False # True if the piece instance has eaten a piece in its last move
-    
-    def get_name(self):
-        return self.name
+        self.has_eaten = False
 
     def get_position(self):
         return self.name[:-2]
@@ -19,11 +16,9 @@ class Piece:
         return self.has_eaten
 
     def is_king(self):
-        return True if self.name[-1] == 'Y' else False
+        return self.name[-1] == 'Y'
     
     def set_position(self, new_position):
-        # Receives a new position and assigns it.
-        # position_index is used because the position part of self.name can be a one or two digit number. 
         position_index = 1 if len(self.name) == 3 else 2
         self.name = str(new_position) + self.name[position_index:]
     

@@ -1,21 +1,23 @@
+from typing import Optional
 from piece import Piece
 from board import Board
 from board_gui import BoardGUI
 from held_piece import HeldPiece
 from ai import AI
-from utils import get_surface_mouse_offset, get_piece_position
+from utils import get_surface_mouse_offset
+
 
 class GameControl:
-    def __init__(self, player_color, is_computer_opponent):
-        self.turn = player_color
-        self.winner = None
-        self.board = None
-        self.board_draw = None
-        self.held_piece = None
-        self.ai_control = None
+    board: Board
+    board_draw: BoardGUI
 
-        if is_computer_opponent:
-            self.ai_control = AI("B") if player_color == "W" else AI("W")
+    def __init__(self, player_color: str) -> None:
+        self.turn: str = player_color
+        self.winner: Optional[str] = None
+        self.held_piece: Optional[HeldPiece] = None
+
+        # Always create AI (opponent is always computer)
+        self.ai_control = AI("B") if player_color == "W" else AI("W")
 
         self.setup()
 
@@ -26,7 +28,6 @@ class GameControl:
         return self.winner
 
     def setup(self):
-        # Initial setup
         pieces = []
 
         for opponent_piece in range(0, 12):
@@ -36,12 +37,14 @@ class GameControl:
             pieces.append(Piece(str(player_piece) + 'WN'))
         
         self.board = Board(pieces, self.turn)
-        self.board_draw = BoardGUI(self.board)        
-        pass
+        self.board_draw = BoardGUI(self.board)
     
     def draw_screen(self, display_surface):
         self.board_draw.draw_board(display_surface)
         self.board_draw.draw_pieces(display_surface)
+        
+        # Draw position numbers overlay (if enabled)
+        self.board_draw.draw_position_numbers(display_surface, self.board)
 
         if self.held_piece is not None:
             self.held_piece.draw_piece(display_surface)
@@ -49,7 +52,6 @@ class GameControl:
     def hold_piece(self, mouse_pos):
         piece_clicked = self.board_draw.get_piece_on_mouse(mouse_pos)
         board_pieces = self.board.get_pieces()
-        has_jump_restraint = False # True if any piece can jump in one of its moves, forcing the player to jump
 
         if piece_clicked is None:
             return
@@ -58,6 +60,7 @@ class GameControl:
             return
         
         # Determines if player has a jump restraint
+        has_jump_restraint = False
         for piece in board_pieces:
             for move in piece.get_moves(self.board):
                 if move["eats_piece"]:
@@ -70,7 +73,7 @@ class GameControl:
         piece_moves = board_pieces[piece_clicked["index"]].get_moves(self.board)
 
         if has_jump_restraint:
-            piece_moves = list(filter(lambda move: move["eats_piece"] == True, piece_moves))
+            piece_moves = list(filter(lambda move: move["eats_piece"], piece_moves))
 
         move_marks = []
 
@@ -99,10 +102,10 @@ class GameControl:
             self.board_draw.set_pieces(self.board_draw.get_piece_properties(self.board))
             self.winner = self.board.get_winner()
 
-            # Check if player can eat another piece, granting an extra turn.
-            jump_moves = list(filter(lambda move: move["eats_piece"] == True, piece_moved.get_moves(self.board)))
+            # Check if player can eat another piece, granting an extra turn
+            jump_moves = list(filter(lambda move: move["eats_piece"], piece_moved.get_moves(self.board)))
             
-            if len(jump_moves) == 0 or piece_moved.get_has_eaten() == False:
+            if not jump_moves or not piece_moved.get_has_eaten():
                 self.turn = "B" if self.turn == "W" else "W"
 
         self.held_piece = None
@@ -115,7 +118,7 @@ class GameControl:
         self.held_piece = HeldPiece(surface, offset)
 
     def move_ai(self):
-        # Gets best move from an AI instance and moves it.
+        # Gets best move from AI and moves it
         if self.turn == "W":
             return
 
@@ -135,8 +138,14 @@ class GameControl:
         self.board_draw.set_pieces(self.board_draw.get_piece_properties(self.board))
         self.winner = self.board.get_winner()
 
-        # Check if AI can eat another piece, granting an extra turn.
-        jump_moves = list(filter(lambda move: move["eats_piece"] == True, piece_moved.get_moves(self.board)))
+        # Check if AI can eat another piece, granting an extra turn
+        jump_moves = list(filter(lambda move: move["eats_piece"], piece_moved.get_moves(self.board)))
 
-        if len(jump_moves) == 0 or piece_moved.get_has_eaten() == False:
+        if not jump_moves or not piece_moved.get_has_eaten():
             self.turn = "B" if self.turn == "W" else "W"
+    
+    def get_ai_metrics(self):
+        """Get AI algorithm comparison metrics for display"""
+        if self.ai_control:
+            return self.ai_control.get_metrics_display()
+        return None

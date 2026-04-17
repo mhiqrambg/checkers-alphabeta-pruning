@@ -101,7 +101,7 @@ class Board:
 
         def is_king_movement(piece):
             # Receives the piece moving and returns True if the move turns that piece into a king.
-            if piece.is_king() == True:
+            if piece.is_king():
                 return False
             
             end_row = self.get_row_number(new_position)

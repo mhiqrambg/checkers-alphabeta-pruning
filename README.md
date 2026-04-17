@@ -46,14 +46,16 @@ Replace `<gamemode>` with:
 
 ## Keyboard Shortcuts
 
+
 | Key | Action                                      |
 | --- | ------------------------------------------- |
 | `H` | Toggle Player Assistant (move hints) ON/OFF |
 | `N` | Toggle Position Numbers Overlay ON/OFF      |
 
+
 ## Example
 
-![Screenshot of the game](assets/preview/screenshot.png)
+Screenshot of the game
 
 ## AI — Minimax & Alpha-Beta Pruning
 
@@ -75,4 +77,4 @@ pytest tests/
 ## Credits
 
 - Original project: [lucaskenji/python-checkers](https://github.com/lucaskenji/python-checkers) by [@lucaskenji](https://github.com/lucaskenji)
-- Extended for: _Tugas 3 — Algoritma Komputasi (Alpha-Beta Pruning)_
+- Extended for: *Tugas 3 — Algoritma Komputasi (Alpha-Beta Pruning)*

@@ -39,3 +39,10 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Optional Files
+pyrightconfig.json
+PLAYER_ASSISTANT.md
+RESIZABLE_WINDOW.md
+POSITION_TEST_STATUS.py
+tests/

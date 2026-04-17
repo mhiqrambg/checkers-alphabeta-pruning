@@ -53,7 +53,7 @@ Replace `<gamemode>` with:
 
 ## Example
 
-![Screenshot of the game](preview/screenshot.png)
+![Screenshot of the game](assets/preview/screenshot.png)
 
 ## AI — Minimax & Alpha-Beta Pruning
 

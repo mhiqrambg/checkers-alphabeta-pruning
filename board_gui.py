@@ -2,12 +2,12 @@ from utils import get_piece_gui_coords, get_piece_position
 import pygame
 
 # Preload images
-BLACK_PIECE_SURFACE = pygame.image.load("images/black_piece.png")
-WHITE_PIECE_SURFACE = pygame.image.load("images/white_piece.png")
-BLACK_KING_PIECE_SURFACE = pygame.image.load("images/black_king_piece.png")
-WHITE_KING_PIECE_SURFACE = pygame.image.load("images/white_king_piece.png")
-MOVE_MARK = pygame.image.load("images/marking.png")
-BOARD = pygame.image.load("images/board.png")
+BLACK_PIECE_SURFACE = pygame.image.load("assets/images/black_piece.png")
+WHITE_PIECE_SURFACE = pygame.image.load("assets/images/white_piece.png")
+BLACK_KING_PIECE_SURFACE = pygame.image.load("assets/images/black_king_piece.png")
+WHITE_KING_PIECE_SURFACE = pygame.image.load("assets/images/white_king_piece.png")
+MOVE_MARK = pygame.image.load("assets/images/marking.png")
+BOARD = pygame.image.load("assets/images/board.png")
 
 # GUI specifications
 BOARD_POSITION = (26, 26)
